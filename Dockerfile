@@ -8,4 +8,4 @@ WORKDIR /app
 COPY app.py .
 
 # Run the application
-CMD ["python", "applpy"]
+CMD ["python", "app.py"]

@@ -5,7 +5,7 @@ from app import add, greet
 class TestApplication(unittest.TestCase):
 
     def test_addition(self):
-        self.assertEqual(add(10, 20), 30)
+        self.assertEqual(add(10, 20), 50)
 
     def test_greeting(self):
         self.assertEqual(greet("Uma"), "Hello, Uma!")

@@ -1,0 +1,52 @@
+
+name: Day 2 - Multi Job CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  validate:
+    name: Code Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Python Version
+        run: python --version
+
+      - name: Validate Python Syntax
+        run: python -m py_compile app.py test_app.py
+
+  test:
+    name: Application Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Unit Tests
+        run: python -m unittest -v
+
+  ci-success:
+    name: CI Completion
+    runs-on: ubuntu-latest
+    needs: [validate, test]
+
+    steps:
+      - name: Pipeline Completed
+        run: echo "All CI checks passed successfully!"

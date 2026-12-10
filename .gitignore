@@ -1,0 +1,5 @@
+# Trivy scan report
+trivy-report.json
+
+# Cosign private signing key
+cosign.key
